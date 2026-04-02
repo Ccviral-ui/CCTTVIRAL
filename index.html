@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyStream Pro</title>
+
+<style>
+body{
+  margin:0;
+  background:#0f0f0f;
+  color:white;
+  font-family:Arial;
+}
+
+.container{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  padding:10px;
+}
+
+.video-card{
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.thumbnail{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:30px;
+  background:rgba(0,0,0,0.6);
+  padding:10px 15px;
+  border-radius:50%;
+}
+
+/* PLAYER FULLSCREEN */
+.player{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  z-index:999;
+}
+
+.player iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+.controls{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+}
+
+.btn{
+  background:rgba(255,255,255,0.2);
+  padding:10px 15px;
+  margin:5px;
+  border-radius:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2 style="padding:10px;">🔥 MyStream Pro</h2>
+
+<div class="container" id="app"></div>
+
+<!-- PLAYER -->
+<div class="player" id="player">
+  <iframe id="frame"></iframe>
+
+  <div class="controls">
+    <span class="btn" onclick="prev()">⏮</span>
+    <span class="btn" onclick="next()">⏭</span>
+    <span class="btn" onclick="closePlayer()">❌</span>
+  </div>
+</div>
+
+<script>
+
+// 🔥 DATA FULL KAMU
+let videos = [
+  "gmm0wxsqq6ta","67mdd358zgk1","jzybt5oy8tx8","529pmklxr6vw",
+  "6xa7pyvmaj8f","v0r7cuqs8sj8","yg6ba7a87o4r","3mxnhf0qpfnq",
+  "vbxvaga8n0n2","kj486ffxkwct","g0ndotkqnged","8pl580sxq2ub",
+  "c5w2t2tj5ch0","0gfe61bhuc00","30cbkv6gcg3g","36btb68dswa6",
+  "dydvhnd2l6e6","aem0vxkor4j2","4m7cgvsyzvb9","vgrlay3rn1wz",
+  "cbuep2hwbq94","0xf9sdidgy0q","5x7o3gdr3e3r","1gos8k36xncm",
+  "oax7fm1sfkeu","hkgfi8c6iznr","8oojbwcn3p7v","r0buz4y4oi66",
+  "6p0es9i13vd2","ew5y0sqbpzbm","76n5s1zpr9ik","kudhj8qvqaz7",
+  "7eqlsanxk7c7","wcreiqu4uc6p","2jdhkjztnwak","zkw9v0piy8li",
+  "gtmb6mgeiour","e2q2oa7dzcdo","li2ocb2kcnv0","jysm8gsakaxk",
+  "e5c6e3aufitu"
+];
+
+let current = 0;
+
+// 🔥 THUMBNAIL
+function thumb(id){
+  return `https://img.myvidplay.com/${id}.jpg`;
+}
+
+// 🔥 RENDER GRID
+function render(){
+  let html = "";
+
+  videos.forEach((id,i)=>{
+    html += `
+      <div class="video-card" onclick="openPlayer(${i})">
+        <img class="thumbnail" src="${thumb(id)}">
+        <div class="play">▶</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("app").innerHTML = html;
+}
+
+// 🔥 OPEN PLAYER
+function openPlayer(i){
+  current = i;
+  document.getElementById("player").style.display="block";
+  loadVideo();
+}
+
+// 🔥 LOAD VIDEO
+function loadVideo(){
+  document.getElementById("frame").src =
+    "https://myvidplay.com/e/" + videos[current];
+}
+
+// 🔥 NEXT
+function next(){
+  if(current < videos.length-1){
+    current++;
+    loadVideo();
+  }
+}
+
+// 🔥 PREV
+function prev(){
+  if(current > 0){
+    current--;
+    loadVideo();
+  }
+}
+
+// 🔥 CLOSE
+function closePlayer(){
+  document.getElementById("player").style.display="none";
+  document.getElementById("frame").src="";
+}
+
+render();
+
+</script>
+
+</body>
+</html>
